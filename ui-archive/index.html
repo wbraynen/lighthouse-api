@@ -1,0 +1,312 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en-gb"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en-gb"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en-gb"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en-gb"> <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>PhilPhd.org</title>
+  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <!-- You can also compile style.less to use regular css. Your apps will still work. -->
+  <style type="text/css">.hidden{margin:20px;border:5px solid #a24c4c;background-color:red;padding:10px;width:400px;color:white;font-family:helvetica,sans-serif}</style>
+  <link rel="stylesheet/less" type="text/css" href="kickstrap.less">
+  <script src="Kickstrap/js/less-1.3.3.min.js"></script>
+
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+  <script src="Kickstrap/bootstrap/js/bootstrap-typeahead.js"></script>
+
+  <script src="lighthouse.js"></script>
+  <!--[if IE]><script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
+</head>
+
+<body class="preview" id="top" data-spy="scroll" data-target=".subnav" data-offset="80">
+<div id="sf-wrapper"> <!-- Sticky Footer Wrapper -->
+  <!-- Prompt IE 6/7 users to install Chrome Frame. Remove this if you support IE 7-.
+       chromium.org/developers/how-tos/chrome-frame-getting-started -->
+  <!--[if lt IE 8]><p class=chromeframe>Your browser is <em>ancient!</em> <a href="http://browsehappy.com/">Upgrade to a different browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to experience this site.</p><![endif]-->
+<!--! END KICKSTRAP HEADER --> 
+
+
+  <!-- Navbar
+    ================================================== -->
+
+<div class="navbar">
+  <div class="container">
+    <img src="img/logo.png">
+  </div>
+  <div class="navbar-inner">
+    <div class="container">
+      <div class="nav-collapse collapse" id="main-menu">
+        <ul class="nav" id="main-menu-left">
+          <li class="dropdown">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" title="What frame of mind would you like to be in today?">Frame <b class="caret"></b></a>
+            <ul class="dropdown-menu" id="frame">
+              <li><a href="#" onclick="setFrame(1)" id="frame1_label">&nbsp;&nbsp;&nbsp; Glass half full</a></li>
+              <li><a href="#" onclick="setFrame(2)" id="frame2_label">&nbsp;&nbsp;&nbsp; Glass half empty</a></li>
+            </ul>
+          </li>
+          <!--
+          <li class="dropdown">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#">Perspective <b class="caret"></b></a>
+            <ul class="dropdown-menu" id="frame">
+              <li><a href="#" onclick="setPerspective(1)" id="perspective1_label">&nbsp;&nbsp;&nbsp; Prospective's</a></li>
+              <li><a href="#" onclick="setPerspective(2)" id="perspective2_label">&nbsp;&nbsp;&nbsp; Faculty's</a></li>
+              <li><a href="#" onclick="setPerspective(3)" id="perspective3_label">&nbsp;&nbsp;&nbsp; The view from nowhere</a></li>
+            </ul>
+          </li>
+          -->
+        </ul>
+        <ul class="nav pull-right" id="main-menu-right">
+          <li class="active"><a href="#">Home</a></li>
+          <li><a href="data.html" title="Where we get our data">Data</a></li>
+          <li><a rel="tooltip" href="about.html" title="Hey, what's this all about?!">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<!-- Typography
+================================================== -->
+<section id="typography">
+  <!-- Headings & Paragraph Copy -->
+  <div class="row">
+    <div class="span6">
+      <form class="form-horizontal well">
+        <fieldset>
+          <legend>Your expectations or constraints</legend>
+          <!--
+          <div class="control-group">
+            <label id="completionPreLabel" class="control-label" for="completion">Completion:</label>
+            <div class="controls">
+              <input type="range" id="completion" min="0" max="100" value="90" onchange="refresh()"/>
+              <p id="completionPostLabel" class="help-block">At least 90% complete the program within 8 years (humanities) or within 6 years (non-humanities).</p>
+            </div>
+          </div>
+          -->
+          <div class="control-group">
+            <label class="control-label" for="time">Time to degree:</label>
+            <div class="controls">
+              <input type="range" id="time" min="3" max="12" value="5" onchange="refresh()" title="Time to degree matters for three reasons: (1) funding, (2) exploitation, and (3) health.  Funding is often guaranteed for only five years, so you might be on your toes after that.  Some phd students have the bad luck of ending up with exploitative advisors (science &amp; engineering, &agrave; la research) or in exploitative programs (humanities, &agrave; la teaching).  As people get older, they lose the health insurance coverage they might have had through their parents and, also, (more) people have (more) health issues as they get older."/>
+              <p id="timePostLabel" class="help-block">No more than 5 years median.</p>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="health">Health insurance:</label>
+            <div class="controls">
+              <select id="health" onchange="refresh()">
+                <option>is provided</option>
+                <option>is not provided</option>
+                <option title="Don't worry about health insurance one way or the other.">health schmealth</option>
+              </select>
+            </div>
+          </div>
+          <div id="prestigeGroup" class="control-group">
+            <label class="control-label" for="prestige">Program's prestige:</label>
+            <div class="controls">
+              <select id="prestige" onchange="refresh()" disabled title="This option is available only for philosophy and computer science. So first click the big blue go button underneath to get search results, then narrow your search results to 'philosophy' or 'computer science', and then this dropdown will become enabled.">
+                <option>who cares</option>
+                <option>top 5</option>
+                <option>top 10</option>
+                <option>top 20</option>
+                <option>top 30</option>
+                <option>top 50</option>
+              </select>
+            </div>
+          </div>
+          <div id="goButtonGroup" class="control-group" style="display:block">
+            <br>
+            <a id="goButton" class="btn btn-primary pull-right" href="#" onclick="go()" element.disabled = true;
+        element.title = "This option is available only for philosophy and computer science, at least for now.  Narrow your search results to these fields to enable this filter.";
+">These defaults are okay by me.<br>Find me some phd programs!</a>
+          </div>
+
+        <!--
+          <div class="control-group">
+            <label class="control-label" for="employment">Employment:</label>
+            <div class="controls">
+              <select id="employment">
+                <option>hmmm</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="conference">Conference travel:</label>
+            <div class="controls">
+              <select id="conference">
+                <option>hmmm</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="teaching">Teaching loads:</label>
+            <div class="controls">
+              <select id="teaching">
+                <option>hmmm</option>
+              </select>
+            </div>
+          </div>
+        -->
+        </fieldset>
+    </div>
+
+<!-- Results
+================================================== -->
+    <div id="allThingsResultsContainer" class="span9" style="display:none">
+
+    <section id="resultsSummary">
+    </section>
+
+    <form class="navbar-search pull-left" action="">
+      <input type="text" id="field" class="span4" placeholder="Narrow by field" dataset="fields" onchange="refresh(); enablePrestigeWidget();" autocomplete="off">
+    </form><br><br>
+
+    <section id="results">
+    </section>
+    </div>
+
+
+  <!--! KICKSTRAP FOOTER -->
+   <div class="hidden"><h1>No Stylesheet Loaded</h1><p><strong>Could not load Kickstrap.</strong>There are <a href="http://getkickstrap.com/docs/1.2/troubleshooting/#lessjs-errors">several common reasons for this error.</a></p></div>
+  <div id="push"></div></div> <!-- sf-wrapper -->
+  <footer class="container" id="footer">
+    <p class="pull-right"><a href="#top">Back to top</a></p>
+  </footer>
+  <script>window.jQuery || document.write('<script src="Kickstrap/js/jquery-1.8.2.min.js"><\/script>');</script>
+  <!-- Kickstrap CDN thanks to our friends at cdn.com -->
+  <script id="appList" src="kickstrap.min.js"></script>
+  <script>window.consoleLog || document.write('<script id="appList" src="Kickstrap/js/kickstrap.min.js"><\/script>')</script>
+
+  <script>
+    ks.ready(function() {
+      // JavaScript placed here will run only once Kickstrap has loaded successfully.
+      $.growl({
+         title: 'Be nice.',
+         text: 'We are being built.  This is but a pre&ndash;beta, pre&ndash;alpha, sushi release.'
+      });
+    });
+
+    // our global variables: declarations and initial values
+    var g_data = [[]]; // two-dimensional array
+    var g_frame = 0;
+    var g_perspective = 0;
+    var g_completionFilter = 0;
+    var g_tooltip = {}; // tooltips
+    var g_columnHeadings = {};
+    var g_aSlider = document.getElementById("completion");
+    var g_bSlider = document.getElementById("time");
+    var g_health  = document.getElementById("health");
+    var g_completion = new Array(); // cache the completion rates so we can change frames (and, hopefully in the near future, sort by different columns)
+
+    // results summary
+    g_howManyFound = -1;
+    g_outOfHowMany = -1;
+    g_programType  = "";
+
+    var fields =
+    [
+      "aerospace engineering",
+      "agricultural and resource economics",
+      "american studies",
+      "animal sciences",
+      "anthropology",
+      "applied mathematics",
+      "astrophysics and astronomy",
+      "biochemistry, biophysics, and structural biology",
+      "biology/integrated biology/integrated biomedical sciences",
+      "biomedical engineering and bioengineering",
+      "cell and developmental biology",
+      "chemical engineering",
+      "chemistry",
+      "civil and environmental engineering",
+      "classics",
+      "communication",
+      "comparative literature",
+      "computer engineering",
+      "computer sciences",
+      "earth sciences",
+      "ecology and evolutionary biology",
+      "economics",
+      "electrical and computer engineering",
+      "engineering science and materials (not elsewhere classified)",
+      "english language and literature",
+      "entomology",
+      "food science",
+      "forestry and forest sciences",
+      "french and francophone language and literature",
+      "genetics and genomics",
+      "geography",
+      "german language and literature",
+      "history",
+      "history of art, architecture and archaeology",
+      "immunology and infectious disease",
+      "kinesiology",
+      "languages, societies and cultures",
+      "linguistics",
+      "materials science and engineering",
+      "mathematics",
+      "mechanical engineering",
+      "microbiology",
+      "music (except performance)",
+      "neuroscience and neurobiology",
+      "nursing",
+      "nutrition",
+      "oceanography, atmospheric sciences and meteorology",
+      "operations research, systems engineering and industrial engineering",
+      "pharmacology, toxicology and environmental health",
+      "philosophy",
+      "physics",
+      "physiology",
+      "plant sciences",
+      "political science",
+      "psychology",
+      "public affairs, public policy and public administration",
+      "public health",
+      "religion",
+      "sociology",
+      "spanish and portuguese language and literature",
+      "statistics and probability",
+      "theatre and performance studies"
+    ];
+
+    $('#field').typeahead(
+    {
+      source: fields
+    });
+
+    init();
+
+  </script>
+
+<!--
+  <script>
+    var colors = ["red", "blue", "green", "yellow", "brown", "black"];
+
+    $('.typeahead').typeahead({source: colors});
+  </script>
+--> <!-- http://localhost/lighthouse/fields.json-->
+
+  <!-- Asynchronous Google Analytics snippet. Change UA-XXXXX-X to be your site's ID.
+       mathiasbynens.be/notes/async-analytics-snippet -->
+  <!--script>
+    var _gaq=[['_setAccount','UA-XXXXX-X'],['_trackPageview']];
+    (function(d,t){var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+    g.src=('https:'==location.protocol?'//ssl':'//www')+'.google-analytics.com/ga.js';
+    s.parentNode.insertBefore(g,s)}(document,'script'));
+  </script-->
+
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-43057946-1', 'philphd.org');
+  ga('send', 'pageview');
+</script>
+</body>
+</html>
